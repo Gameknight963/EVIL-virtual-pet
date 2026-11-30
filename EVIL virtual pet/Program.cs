@@ -1,0 +1,144 @@
+﻿using System.Diagnostics;
+
+string name = "<no name>";
+int reputation = 100;
+bool goodPerson = false;
+bool forever = false;
+
+static void Type(string text, int delayMs = 10)
+{
+    for (int i = 0; i < text.Length; i++)
+    {
+        // Detect the start of an ANSI escape sequence
+        if (text[i] == '\x1b' && i + 1 < text.Length && text[i + 1] == '[')
+        {
+            int start = i;
+            i += 2; // Skip '\x1b['
+            while (i < text.Length && (text[i] < '@' || text[i] > '~'))
+            {
+                i++;
+            }
+
+            Console.Write(text.AsSpan(start, i - start + 1));
+            continue;
+        }
+
+        Console.Write(text[i]);
+        Thread.Sleep(delayMs);
+    }
+}
+static void TypeLine(string text)
+{
+    Type($"{text}\n");
+}
+
+/// <summary>
+/// Prompts the user with the given options and returns the index selected (1-indexed).
+/// </summary>
+static int Decision(params string[] options)
+{
+    int i = 0;
+    foreach (string option in options)
+    {
+        i++;
+        Console.WriteLine($"{i}. {option}");
+    }
+    for (;;)
+    {
+        Console.Write($"Pick a number from 1-{i}: ");
+        if (int.TryParse(Console.ReadLine(), out int result) && result <= i)
+        {
+            Console.WriteLine();
+            return result;
+        }
+        Console.Write("Invalid input. ");
+    }
+}
+
+static bool YesNoQuery(string query, bool type = false)
+{
+    for (;;)
+    {
+        if (type) Type(query); else Console.Write(query);
+
+        string input = Console.ReadLine()!;
+        if (input.ToLowerInvariant() is "" or "y" or "yes")
+        {
+            return true;
+        }
+        if (input.ToLowerInvariant() is "n" or "no")
+        {
+            return false;
+        }
+    }
+}
+
+int days = 1;
+
+if (args.Length > 0) throw new Exception("stop using arguments");
+TypeLine("EVIL virtual pet: you must survive 7 days");
+for (days = 2; days < 8; days++)
+{
+    TypeLine($"Day {days}");
+    switch (days)
+    {
+        case 1:
+        {
+            Console.Write("You must name your EVIL pet: ");
+            name = Console.ReadLine()!;
+            string[] targets = { "shit", "fuck", "bitch", "stupid", "dumb", "retard", };
+            if (targets.Any(t => name.Contains(t, StringComparison.OrdinalIgnoreCase)))
+            {
+                Console.WriteLine("death".Red().Bold());
+                Thread.Sleep(1000);
+                for (int i = 0; i< 1000; i++)
+                {
+                    Console.WriteLine("00000000000000000000000000000000000000000".Red().Bold());
+                }
+                throw new InvalidDataException();
+            }
+            Console.Write("\n\n");
+            Thread.Sleep(1000);
+            TypeLine($"{name} demands you take him for a walk");
+            int choice = Decision(
+                "Take him for a walk",
+                "Take it for a walk",
+                "Don't talk to me like that");
+            Thread.Sleep(1000);
+            reputation += choice switch
+            {
+                1 => +24,
+                2 => -25,
+                3 => -50,
+                _ => throw new UnreachableException()
+            };
+            Console.Write("If you made the wrong choice, you'll know later.".Red());
+            Thread.Sleep(200);
+            Console.WriteLine("\r                                                   \r");
+            Thread.Sleep(1000);
+            bool yes = YesNoQuery("See repuation? (y/n)");
+            if (yes) Console.WriteLine($"{reputation}".Blue());
+            else Console.WriteLine("Better not to know anyway.");
+            Thread.Sleep(1000);
+
+            break;
+        }
+        case 2:
+        {
+            bool yes = YesNoQuery("Do you think you're a good person? (y/n)".Yellow(), true);
+            Thread.Sleep(2000);
+            if (yes)
+            {
+                goodPerson = YesNoQuery("Are you sure (y/n)".Yellow(), true);
+                Thread.Sleep(3000);
+            }
+            Type("Will you stay with your pet...  ");
+            Thread.Sleep(300);
+            Type("forever?".Red());
+            Thread.Sleep(300);
+            forever = YesNoQuery(" (y/n)".Yellow(), true);
+            
+            break;
+        }
+    }
+}
