@@ -27,9 +27,9 @@ static void Type(string text, int delayMs = 10)
         Thread.Sleep(delayMs);
     }
 }
-static void TypeLine(string text)
+static void TypeLine(string text, int delayMs = 10)
 {
-    Type($"{text}\n");
+    Type($"{text}\n", delayMs);
 }
 
 /// <summary>
@@ -116,7 +116,7 @@ for (days = 2; days < 8; days++)
             Thread.Sleep(200);
             Console.WriteLine("\r                                                   \r");
             Thread.Sleep(1000);
-            bool yes = YesNoQuery("See repuation? (y/n)");
+            bool yes = YesNoQuery("See repuation? (y/n) ");
             if (yes) Console.WriteLine($"{reputation}".Blue());
             else Console.WriteLine("Better not to know anyway.");
             Thread.Sleep(1000);
@@ -125,19 +125,70 @@ for (days = 2; days < 8; days++)
         }
         case 2:
         {
-            bool yes = YesNoQuery("Do you think you're a good person? (y/n)".Yellow(), true);
+            bool yes = YesNoQuery("Do you think you're a good person? (y/n) ".Yellow(), true);
             Thread.Sleep(2000);
             if (yes)
             {
-                goodPerson = YesNoQuery("Are you sure (y/n)".Yellow(), true);
+                goodPerson = YesNoQuery("Are you sure (y/n) ".Yellow(), true);
                 Thread.Sleep(3000);
             }
-            Type("Will you stay with your pet...  ");
+            Type($"Will you stay with your {name}...  ");
             Thread.Sleep(300);
             Type("forever?".Red());
             Thread.Sleep(300);
             forever = YesNoQuery(" (y/n)".Yellow(), true);
-            
+            Thread.Sleep(4000);
+
+            Type("You passed the test! ".Green(), 100);
+            Thread.Sleep(500);
+            TypeLine("It was just a game anyway.\n");
+            Thread.Sleep(500);
+            TypeLine($"Feed your {name}?");
+            int choice = Decision("Yes", "No", "Build Waterslide Right Now Because I Like Waterslides");
+            Thread.Sleep(500);
+            if (choice == 3)
+            {
+                if (!goodPerson)
+                {
+                    TypeLine("Waterslide Ending! It is happily ever after.".Blue());
+                    Environment.Exit(0);
+                }
+                else
+                {
+                    Thread.Sleep(3000);
+                    for (int i = 0; i < 1000; i++)
+                    {
+                        Console.WriteLine(Random.Shared.GetString(['0', '1'], 16).Red());
+                    }
+                }
+            }
+            if (choice == 2)
+            {
+                TypeLine($"That's mean, why would you not feed your innocent {name}");
+                reputation += goodPerson ? -2492402 : -25;
+            }
+            if (choice == 1)
+            {
+                TypeLine("Good answer.");
+            }
+            break;
+        }
+        case 3:
+        {
+            TypeLine($"Huh There Is A Closet In This Room Surely I Wouldn't Need To Hide From My Beloved {name.ToUpper()} Though.");
+            Thread.Sleep(1000);
+            TypeLine($"What will you do with {name} today?");
+            int choice = Decision("Play with it", "Feed", "Assimilation", "Ignore");
+            if (choice == 3)
+            {
+                Thread.Sleep(1000);
+                for (int i = 0; i < 50; i++)
+                {
+                    Console.WriteLine("assimilation");
+                    Console.WriteLine("let's assimilate");
+                    throw new InvalidProgramException("evil");
+                }
+            }
             break;
         }
     }
