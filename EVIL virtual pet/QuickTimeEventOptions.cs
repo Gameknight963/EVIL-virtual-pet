@@ -1,25 +1,30 @@
-﻿
-public sealed class QuickTimeEventOptions
+﻿public sealed class QuickTimeEventOptions
 {
-    // Text
+    // Messages (can be ANSI-styled strings)
     public string Title { get; set; } =
-        "A suspiciously muscular goose is charging at you.";
+        "A suspicious goose is CHARGING at you."
+            .BrightYellow().Bold();
 
     public string Instruction { get; set; } =
-        "QUICK! PRESS [{KEY}] TO PARRY!";
+        "QUICK! PRESS [{KEY}] TO PARRY!"
+            .BrightCyan().Bold();
 
     public string SuccessMessage { get; set; } =
-        "INCREDIBLE! YOU PARRIED THE GOOSE!";
+        "INCREDIBLE! YOU PARRIED THE GOOSE!"
+            .BrightGreen().Bold();
 
     public string WrongKeyMessage { get; set; } =
-        "WRONG BUTTON! YOU PRESSED [{PRESSED}].";
+        "WRONG BUTTON! YOU PRESSED [{PRESSED}]."
+            .Red().Bold();
 
     public string TimeoutMessage { get; set; } =
-        "TOO SLOW. THE GOOSE OWNS YOUR HOUSE NOW.";
+        "TOO SLOW. THE GOOSE OWNS YOUR HOUSE NOW."
+            .BrightRed().Bold();
 
     // Input
     public IReadOnlyList<ConsoleKey> AllowedKeys { get; set; } =
-        [
+        new[]
+        {
             ConsoleKey.Spacebar,
             ConsoleKey.W,
             ConsoleKey.A,
@@ -27,12 +32,9 @@ public sealed class QuickTimeEventOptions
             ConsoleKey.D,
             ConsoleKey.LeftArrow,
             ConsoleKey.RightArrow
-        ];
+        };
 
-    // Null means choose a random key.
     public ConsoleKey? TargetKey { get; set; }
-
-    // Whether an incorrect key immediately ends the event.
     public bool FailOnWrongKey { get; set; } = true;
 
     // Timing
@@ -45,10 +47,9 @@ public sealed class QuickTimeEventOptions
     public bool ShowProgressBar { get; set; } = true;
     public int ProgressBarWidth { get; set; } = 25;
     public bool HideCursor { get; set; } = true;
-
     public bool ClearBufferedInput { get; set; } = true;
 
-    // Allows custom key names.
+    // Input Formatting
     public Func<ConsoleKey, string> KeyFormatter { get; set; } =
         key => key switch
         {
@@ -59,29 +60,4 @@ public sealed class QuickTimeEventOptions
             ConsoleKey.DownArrow => "DOWN",
             _ => key.ToString().ToUpperInvariant()
         };
-
-    // Styling
-    public Func<string, AnsiText> TitleStyle { get; set; } =
-        text => text.BrightYellow().Bold();
-
-    public Func<string, AnsiText> InstructionStyle { get; set; } =
-        text => text.BrightCyan().Bold();
-
-    public Func<string, AnsiText> SuccessStyle { get; set; } =
-        text => text.BrightGreen().Bold();
-
-    public Func<string, AnsiText> WrongKeyStyle { get; set; } =
-        text => text.Red().Bold();
-
-    public Func<string, AnsiText> TimeoutStyle { get; set; } =
-        text => text.BrightRed().Bold();
-
-    public Func<string, AnsiText> ProgressStyle { get; set; } =
-        text => text.Green();
-
-    public Func<string, AnsiText> EmptyProgressStyle { get; set; } =
-        text => text.Dim();
-
-    public Func<string, AnsiText> TimeStyle { get; set; } =
-        text => text.BrightWhite().Bold();
 }

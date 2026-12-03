@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 
 string name = "<no name>";
 int reputation = 100;
@@ -73,11 +74,9 @@ static bool YesNoQuery(string query, bool type = false)
     }
 }
 
-int days = 1;
-
 if (args.Length > 0) throw new Exception("stop using arguments");
 TypeLine("EVIL virtual pet: you must survive 7 days");
-for (days = 2; days < 8; days++)
+for (int days = 3; days < 8; days++)
 {
     TypeLine($"Day {days}");
     switch (days)
@@ -202,16 +201,10 @@ for (days = 2; days < 8; days++)
                         FailOnWrongKey = false,
 
                         ProgressBarWidth = 35,
-
-                        TitleStyle = text => text.Magenta().Bold(),
-                        InstructionStyle = text => text.BrightWhite().BgRed().Bold(),
-                        SuccessStyle = text => text.Green().Bold(),
-                        TimeoutStyle = text => text.BrightRed().Bold()
                     };
 
-                    QuickTimeEventResult result = QuickTimeEvent.Run(options);
                     // Real Programmers aren't afraid to use exceptions for control flow.
-                    if (result.Outcome == QuickTimeEventOutcome.TimedOut) throw new Exception();
+                    if (QuickTimeEvent.Run(options).Outcome == QuickTimeEventOutcome.TimedOut) throw new Exception();
                     break;
                 }
                 case 2:
@@ -229,11 +222,6 @@ for (days = 2; days < 8; days++)
                         FailOnWrongKey = false,
 
                         ProgressBarWidth = 35,
-
-                        TitleStyle = text => text.Magenta().Bold(),
-                        InstructionStyle = text => text.BrightWhite().BgRed().Bold(),
-                        SuccessStyle = text => text.Green().Bold(),
-                        TimeoutStyle = text => text.Red().Bold()
                     };
                     QuickTimeEventResult result = QuickTimeEvent.Run(options);
                     if (result.Outcome == QuickTimeEventOutcome.TimedOut)
@@ -256,15 +244,28 @@ for (days = 2; days < 8; days++)
                         Console.WriteLine("assimilation");
                         Console.WriteLine("let's assimilate");
                     }
-                    throw new InvalidProgramException("evil");
+                    Console.WriteLine();
+                    Decision("No, I don't want to assimilate right now", "We can assimilate tomorrow");
+                    if (!goodPerson) throw new InvalidProgramException("evil");
+                    Thread.Sleep(500);
+                    Type("Since you are a good person you resisted the voices. ");
+                    Thread.Sleep(250);
+                    reputation -= 25;
+                    TypeLine("(-25 reputation).");
+                    break;
                 }
                 case 4:
                 {
                     reputation -= 25;
-                    Console.WriteLine($"Your reputation is now {reputation}.");
+                    Console.WriteLine($"Your reputation is now {reputation.ToString().Blue()}.");
                     break;
                 }
             }
+            break;
+        }
+        case 4:
+        {
+
             break;
         }
     }
