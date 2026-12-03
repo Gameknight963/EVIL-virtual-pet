@@ -179,14 +179,90 @@ for (days = 2; days < 8; days++)
             Thread.Sleep(1000);
             TypeLine($"What will you do with {name} today?");
             int choice = Decision("Play with it", "Feed", "Assimilation", "Ignore");
-            if (choice == 3)
+            Thread.Sleep(1000);
+            switch (choice)
             {
-                Thread.Sleep(1000);
-                for (int i = 0; i < 50; i++)
+                case 1:
                 {
-                    Console.WriteLine("assimilation");
-                    Console.WriteLine("let's assimilate");
+                    Type($"You play with your {name}. ");
+                    reputation += 25;
+                    Thread.Sleep(500);
+                    TypeLine("Use spacebar for quick-time events");
+
+                    QuickTimeEventOptions options = new()
+                    {
+                        Title = "A piano is falling out of the sky!",
+                        Instruction = "PRESS [{KEY}] TO CATCH IT!",
+
+                        SuccessMessage = "YOU CAUGHT IT, VERY COOL!",
+                        WrongKeyMessage = "YOU PRESSED THE WRONG BUTTON!",
+                        TimeoutMessage = "THE PIANO HAS WON.",
+
+                        TimeLimit = TimeSpan.FromSeconds(4),
+                        FailOnWrongKey = false,
+
+                        ProgressBarWidth = 35,
+
+                        TitleStyle = text => text.Magenta().Bold(),
+                        InstructionStyle = text => text.BrightWhite().BgRed().Bold(),
+                        SuccessStyle = text => text.Green().Bold(),
+                        TimeoutStyle = text => text.BrightRed().Bold()
+                    };
+
+                    QuickTimeEventResult result = QuickTimeEvent.Run(options);
+                    // Real Programmers aren't afraid to use exceptions for control flow.
+                    if (result.Outcome == QuickTimeEventOutcome.TimedOut) throw new Exception();
+                    break;
+                }
+                case 2:
+                {
+                    QuickTimeEventOptions options = new()
+                    {
+                        Title = $"{name.ToUpper()} IS HUNGRY",
+                        Instruction = $"PRESS [{{KEY}}] TO FEED {name.ToUpper()}!",
+
+                        SuccessMessage = "You did it, you get to live another day.",
+                        WrongKeyMessage = "YOU PRESSED THE WRONG BUTTON!",
+                        TimeoutMessage = "DEATH",
+
+                        TimeLimit = TimeSpan.FromSeconds(4),
+                        FailOnWrongKey = false,
+
+                        ProgressBarWidth = 35,
+
+                        TitleStyle = text => text.Magenta().Bold(),
+                        InstructionStyle = text => text.BrightWhite().BgRed().Bold(),
+                        SuccessStyle = text => text.Green().Bold(),
+                        TimeoutStyle = text => text.Red().Bold()
+                    };
+                    QuickTimeEventResult result = QuickTimeEvent.Run(options);
+                    if (result.Outcome == QuickTimeEventOutcome.TimedOut)
+                    {
+                        if (reputation > 50)
+                            TypeLine($"Since your reputation of {reputation} is above 50, you live another day.");
+                        else
+                        {
+                            TypeLine($"Since your reputation of {reputation} is below 50, you will DIE");
+                            throw new Exception();
+                        }
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    Thread.Sleep(1000);
+                    for (int i = 0; i < 50; i++)
+                    {
+                        Console.WriteLine("assimilation");
+                        Console.WriteLine("let's assimilate");
+                    }
                     throw new InvalidProgramException("evil");
+                }
+                case 4:
+                {
+                    reputation -= 25;
+                    Console.WriteLine($"Your reputation is now {reputation}.");
+                    break;
                 }
             }
             break;
