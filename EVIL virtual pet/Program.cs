@@ -74,9 +74,19 @@ static bool YesNoQuery(string query, bool type = false)
     }
 }
 
+static bool GaslightYesNoQuery(string query, bool forcedAnswerIsYes, bool type = false)
+{
+    if (type) Type(query); else Console.Write(query);
+    Console.ReadLine();
+    string fakeInput = forcedAnswerIsYes ? "y" : "n";
+    Console.WriteLine($"{Ansi.ClearPrevLine}{query}{fakeInput}");
+    return forcedAnswerIsYes;
+}
+
+
 if (args.Length > 0) throw new Exception("stop using arguments");
 TypeLine("EVIL virtual pet: you must survive 7 days");
-for (int days = 3; days < 8; days++)
+for (int days = 5; days < 8; days++)
 {
     TypeLine($"Day {days}");
     switch (days)
@@ -203,8 +213,12 @@ for (int days = 3; days < 8; days++)
                         ProgressBarWidth = 35,
                     };
 
-                    // Real Programmers aren't afraid to use exceptions for control flow.
-                    if (QuickTimeEvent.Run(options).Outcome == QuickTimeEventOutcome.TimedOut) throw new Exception();
+                    if (QuickTimeEvent.Run(options).Outcome == QuickTimeEventOutcome.TimedOut)
+                    {
+                        Thread.Sleep(500);
+                        TypeLine("Dead End 1: Crushed by Piano".Red());
+                        Environment.Exit(0);
+                    }
                     break;
                 }
                 case 2:
@@ -231,7 +245,9 @@ for (int days = 3; days < 8; days++)
                         else
                         {
                             TypeLine($"Since your reputation of {reputation} is below 50, you will DIE");
-                            throw new Exception();
+                            Thread.Sleep(500);
+                            TypeLine("Dead End 2: Failed to Feed Pet".Red());
+                            Environment.Exit(0);
                         }
                     }
                     break;
@@ -246,6 +262,7 @@ for (int days = 3; days < 8; days++)
                     }
                     Console.WriteLine();
                     Decision("No, I don't want to assimilate right now", "We can assimilate tomorrow");
+                    // Real programmers aren't afraid to use exceptions for control flow.
                     if (!goodPerson) throw new InvalidProgramException("evil");
                     Thread.Sleep(500);
                     Type("Since you are a good person you resisted the voices. ");
@@ -265,7 +282,189 @@ for (int days = 3; days < 8; days++)
         }
         case 4:
         {
+            Type("There is a closet in this room. ");
+            Thread.Sleep(500);
+            TypeLine("Makes sense, it would be weird if it just disappeared.");
+            Thread.Sleep(1000);
 
+            TypeLine($"What will you do with {name} today?");
+            List<string> options = new() { $"Play with {name}", $"Feed {name}", "Ignore" };
+            while (true)
+            {
+                if (options.Count == 1)
+                    TypeLine("That's odd, it feels like all my options just disappeared.");
+
+                int choice = Decision(options.ToArray());
+                if (options[choice - 1] == "Ignore") break;
+                options.RemoveAt(choice - 1);
+                Thread.Sleep(500);
+            }
+            TypeLine($"You choose to ignore {name}.");
+            reputation -= 293242;
+            Thread.Sleep(750);
+            bool yes = GaslightYesNoQuery("See repuation? (y/n) ", true);
+            Thread.Sleep(2000);
+            Console.WriteLine($"{reputation}".Red());
+            Thread.Sleep(1000);
+            Type($"Looks like {name} is a little bit angry at you. ");
+            Thread.Sleep(500);
+            TypeLine("You should probably hide.".Red());
+            int hide = Decision("Hide in closet", "Hide under table");
+            Thread.Sleep(1000);
+            if (hide == 2)
+            {
+                Type("I mean, what were you expecting? ");
+                Thread.Sleep(500);
+                TypeLine("It's a table. You're not exactly hidden.");
+                Thread.Sleep(3000);
+                TypeLine($"{name} still hasn't found you, somehow.");
+                Thread.Sleep(6000);
+                TypeLine("Might as well reflect on your actions.");
+                Thread.Sleep(10000);
+                string[] queries = new[]
+                {
+                    "Well, it's been a while. Come out? (y/n) ",
+                    "Some time has passed. Come out? (y/n) ",
+                    "It's been quite a while. Come out? (y/n) ",
+                    "You can't stay here forever. Come out? (y/n) ",
+                    "Really? Come out already. (y/n) ",
+                };
+                bool comeOut = false;
+                foreach (string q in queries)
+                {
+                    comeOut = YesNoQuery(q);
+                    if (comeOut) break;
+                    Thread.Sleep(Random.Shared.Next(2000, 10000));
+                }
+                if (!comeOut) TypeLine("This is ridiculous, you come out from under the table anyway.");
+                Thread.Sleep(250);
+                GaslightYesNoQuery("Is something behind you? (y/n) ", true);
+                QuickTimeEventOptions quick = new()
+                {
+                    Title = $"something is there".Blink(),
+                    Instruction = "press [{KEY}] to avoid it".Green(),
+                    TargetKey = ConsoleKey.RightArrow,
+                    SuccessMessage = Ansi.ClearPrevLine,
+                    WrongKeyMessage = "YOU PRESSED THE WRONG BUTTON!",
+                    TimeoutMessage = "death".Red(),
+
+                    TimeLimit = TimeSpan.FromSeconds(1),
+                    FailOnWrongKey = true,
+                    ProgressBarWidth = 35,
+                };
+                QuickTimeEventOptions repeat = new()
+                {
+                    Title = Ansi.ClearLine + Ansi.CursorUp(),
+                    Instruction = "[{KEY}]".Green(),
+                    SuccessMessage = Ansi.ClearLine + Ansi.CursorUp(),
+                    WrongKeyMessage = "YOU PRESSED THE WRONG BUTTON!",
+                    TimeoutMessage = "death".Red(),
+
+                    TimeLimit = TimeSpan.FromSeconds(1),
+                    FailOnWrongKey = true,
+                    ProgressBarWidth = 35,
+                };
+                if (QuickTimeEvent.Run(quick).Outcome != QuickTimeEventOutcome.Success)
+                {
+                    Thread.Sleep(500);
+                    TypeLine("Dead End 3: Maybe Hiding Under The Table Wasn't A Good Idea".Red());
+                    Environment.Exit(0);
+                }
+                Thread.Sleep(1000);
+                for (int i = 0; i < 7; i++)
+                {
+                    if (QuickTimeEvent.Run(repeat).Outcome != QuickTimeEventOutcome.Success)
+                    {
+                        Thread.Sleep(500);
+                        TypeLine("Dead End 3: Maybe Hiding Under The Table Wasn't A Good Idea".Red());
+                        Environment.Exit(0);
+                    }
+                }
+
+                Thread.Sleep(250);
+                TypeLine($"You look behind you to see {name} standing there innocently.");
+                Thread.Sleep(250);
+                TypeLine($"{name} couldn't have possibly done this, ri");
+                Thread.Sleep(500);
+                TypeLine("Dead End 4: He Couldn't Have Possibly Done This--".Red());
+                Environment.Exit(0);
+            }
+            // Closet route
+            TypeLine("You hide in the closet.");
+            Thread.Sleep(5000);
+            reputation += 293242;
+            Type($"It doesn't look like {name} is looking for you anymore.");
+            if (Decision("Come out", "See your reputation") == 2)
+            {
+                Console.WriteLine(reputation);
+                Console.WriteLine("You should come out now.");
+                Decision("Come out");
+            }
+            Thread.Sleep(250);
+            break;
+        }
+        case 5:
+        {
+            Type("Weird. ");
+            Thread.Sleep(500);
+            TypeLine($"{name} doesn't seem to be around.");
+            Thread.Sleep(1000);
+            bool yes = YesNoQuery($"Go look for {name}? (y/n) ");
+            Thread.Sleep(500);
+            if (!yes)
+            {
+                string[] messages = new[]
+                {
+                    "Perhaps he will come back on his own.",
+                    "Some time has passed. But maybe he will be back soon.",
+                    "Maybe, if you just keep waiting.",
+                    "He can't be gone forever...",
+                    "If you just keep waiting...",
+                    "...",
+                    "Maybe... maybe it's better this way."
+                };
+                foreach (string m in messages)
+                {
+                    TypeLine(m);
+                    Thread.Sleep(Random.Shared.Next(2000, 5000));
+                }
+                TypeLine("End 1: Waiting");
+                Environment.Exit(0);
+            }
+            TypeLine($"You decide to go look for {name}.");
+            List<string> choices = new()
+            {
+                "In the closet",
+                "Under the table",
+                "In the fridge??",
+                "In the basement",
+                "On the... roof?",
+                "In the bushes",
+            };
+            TypeLine($"Where will you look for {name}?");
+            while (choices.Count > 0)
+            {
+                int selected = Decision(choices.ToArray());
+                TypeLine($"{name} wasn't there. Try somewhere else.");
+                choices.RemoveAt(selected - 1);
+            }
+            Thread.Sleep(1000);
+            Type("You look behind you and... ");
+            Thread.Sleep(250);
+            TypeLine($"{name} is also not there.");
+            Thread.Sleep(500);
+            TypeLine("Perhaps he will show up tomorrow.");
+            break;
+        }
+        case 6:
+        {
+            TypeLine($"You're waking up and out of the corner of your eye you see {name}! ");
+            Thread.Sleep(500);
+            Type($"But wait, where did {name} go? ");
+            Thread.Sleep(250);
+            TypeLine("It couldn't have just disappeared, could it?");
+            TypeLine("Perhaps you should check your reputation? It could explain this odd behavior...");
+            Decision("Yes, check it", "No");
             break;
         }
     }
