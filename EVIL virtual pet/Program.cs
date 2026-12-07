@@ -86,7 +86,7 @@ static bool GaslightYesNoQuery(string query, bool forcedAnswerIsYes, bool type =
 
 if (args.Length > 0) throw new Exception("stop using arguments");
 TypeLine("EVIL virtual pet: you must survive 7 days");
-for (int days = 5; days < 8; days++)
+for (int days = 6; days < 8; days++)
 {
     TypeLine($"Day {days}");
     switch (days)
@@ -448,23 +448,85 @@ for (int days = 5; days < 8; days++)
                 TypeLine($"{name} wasn't there. Try somewhere else.");
                 choices.RemoveAt(selected - 1);
             }
-            Thread.Sleep(1000);
+            Thread.Sleep(1500);
             Type("You look behind you and... ");
             Thread.Sleep(250);
             TypeLine($"{name} is also not there.");
-            Thread.Sleep(500);
+            Thread.Sleep(2000);
             TypeLine("Perhaps he will show up tomorrow.");
+            Thread.Sleep(2000);
             break;
         }
         case 6:
         {
+            reputation -= 222525;
             TypeLine($"You're waking up and out of the corner of your eye you see {name}! ");
             Thread.Sleep(500);
             Type($"But wait, where did {name} go? ");
             Thread.Sleep(250);
             TypeLine("It couldn't have just disappeared, could it?");
             TypeLine("Perhaps you should check your reputation? It could explain this odd behavior...");
-            Decision("Yes, check it", "No");
+            if (Decision("Yes, check it", "No") == 2)
+            {
+                Console.WriteLine("Scaredy cat");
+                Console.WriteLine("Here you get another chance");
+                if (Decision("Yes, check it", "No") == 2) Environment.Exit(0);
+            }
+            Type("Your reputation is: ");
+            Thread.Sleep(1000);
+            Console.WriteLine("feelingwatched".Red());
+            Console.Write(Ansi.ClearPrevLine);
+            Console.WriteLine($"Your reputation is: {reputation}");
+            TypeLine($"{name} is probably angry that you abandoned it yesterday. You should hide...".Red());
+            Thread.Sleep(250);
+            int hide = Decision("Hide in closet", "Hide under table");
+            Thread.Sleep(1000);
+            if (hide == 2)
+            {
+                TypeLine("I thought we already established hiding under the table isn't a good idea.");
+                Thread.Sleep(500);
+                Decision("Hide in closet");
+                Thread.Sleep(500);
+            }
+            TypeLine("You get in the closet.");
+            Thread.Sleep(2000);
+            Type("It seems qui-");
+            Thread.Sleep(500);
+            TypeLine("You think you hear something pacing around.");
+            Thread.Sleep(3000);
+            TypeLine("Come out?");
+            if (Decision("Yes", "No") == 1) goto comeOut;
+
+            Thread.Sleep(500);
+            TypeLine("It sounds like something heavy is... moving?");
+            Thread.Sleep(4000);
+            TypeLine("Come out?");
+            if (Decision("Yes", "No") == 1) goto comeOut;
+
+            Thread.Sleep(500);
+            TypeLine("There's still some noises outside. Seems to be some sort of banging.");
+            Thread.Sleep(4000);
+            TypeLine("Come out?");
+            if (Decision("Yes", "No") == 1) goto comeOut;
+
+            Thread.Sleep(4000);
+            TypeLine("Come out?");
+            Decision("No");
+
+            Thread.Sleep(4000);
+            Decision("No.");
+
+            Thread.Sleep(3000);
+            Decision(Enumerable.Repeat("I'm not going out.", 3).ToArray());
+
+            Thread.Sleep(2000);
+            Decision(Enumerable.Repeat("Not now, not ever.", 5).ToArray());
+
+            Thread.Sleep(2000);
+            Decision(Enumerable.Repeat("Never.", 10).ToArray());
+
+
+        comeOut:
             break;
         }
     }
