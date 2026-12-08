@@ -1,6 +1,4 @@
 ﻿using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
 
 string name = "<no name>";
 int reputation = 100;
@@ -84,12 +82,11 @@ static bool GaslightYesNoQuery(string query, bool forcedAnswerIsYes, bool type =
     return forcedAnswerIsYes;
 }
 
-
 if (args.Length > 0) throw new Exception("stop using arguments");
 TypeLine("EVIL virtual pet: you must survive 7 days");
-for (int days = 6; days < 8; days++)
+for (int days = 1; days < 8; days++)
 {
-    TypeLine($"Day {days}");
+    TypeLine($"Day {(days == 7 ? "??̴́?̴̧́͝?".BrightBlack() : days)}");
     switch (days)
     {
         case 1:
@@ -146,7 +143,7 @@ for (int days = 6; days < 8; days++)
             Thread.Sleep(300);
             Type("forever?".Red());
             Thread.Sleep(300);
-            forever = YesNoQuery(" (y/n)".Yellow(), true);
+            forever = YesNoQuery(" (y/n) ".Yellow(), true);
             Thread.Sleep(4000);
 
             Type("You passed the test! ".Green(), 100);
@@ -197,7 +194,7 @@ for (int days = 6; days < 8; days++)
                     Type($"You play with your {name}. ");
                     reputation += 25;
                     Thread.Sleep(500);
-                    TypeLine("Use spacebar for quick-time events");
+                    TypeLine("Use the key indicated for quick-time events");
 
                     QuickTimeEventOptions options = new()
                     {
@@ -394,11 +391,14 @@ for (int days = 6; days < 8; days++)
             TypeLine("You hide in the closet.");
             Thread.Sleep(5000);
             reputation += 293242;
-            Type($"It doesn't look like {name} is looking for you anymore.");
+            TypeLine($"It doesn't look like {name} is looking for you anymore.");
             if (Decision("Come out", "See your reputation") == 2)
             {
                 Console.WriteLine(reputation);
+                Thread.Sleep(200);
                 Console.WriteLine("You should come out now.");
+                TypeLine($"You wish you could have a place to hide {"forever".Italic()}.");
+                Thread.Sleep(500);
                 Decision("Come out");
             }
             Thread.Sleep(250);
@@ -590,12 +590,46 @@ for (int days = 6; days < 8; days++)
                     new string("Y̸̯̽ò̸̞ủ̶͉ ̴̡̏c̵̩̋a̷̹͛n̶̥͝'̵̘̑t̴̮̚ ̸̲́ḿ̷̱a̴̱͆k̷̥̎e̶̦̎ ̷͓͛m̶̻̉e̸̺͝.̴̳̎".Select(c =>
                     Random.Shared.NextDouble() < (double)i / 3000 ? '0' : c).ToArray()).Red());
             }
-            Console.WriteLine("End 2: v̸̢̨̛̬̰̅̓̀̉̾̈́́͛̎͗ō̴̧̹̤̣̞̯̯̲̼̖̬̱̠͊̃̀̏̔͜͠i̷̧̢̨̞͇̠̭̰̹̩͇̝͈̰͙̎̾͋̈́͗̚͜͝ͅd̸͚̖̟̹͍̉̓̎͐͐̇͂̒̀̍̂̈̕̚͠͝b̵̤̒̊o̶̯̐̀͆̄͂r̵̙̩̦̻̪̰̝̤͈͗́͂͊̀͛͋̃̇̽͘͜n̷̢̢͔̙̹̺̬̈́̓̀́̂̓͊̑̅͐̄͋̉̌͑̚̕ę̷̤̰̈́̓̎̓͌̽̈͛̿͐");
+            Console.WriteLine("End 2: 000000000000");
             Environment.Exit(1);
 
         comeOut:
             cts.Cancel();
             cts.Dispose();
+            break;
+        }
+        case 7:
+        {
+            Thread.Sleep(1000);
+            Type("You come out to see ".Blue()); TypeLine("...".Blue(), 500);
+            Thread.Sleep(4000);
+            Type("It's completely empty. In the distance is nothing but an inky void.", 20); TypeLine("...", 100);
+            if (goodPerson)
+            {
+                Thread.Sleep(3000);
+                TypeLine("good people don't end up here.".Magenta());
+                Thread.Sleep(200);
+                TypeLine("You could've sworn you heard a voice.");
+                Thread.Sleep(500);
+                if (Decision("What?", "Who are you?", "ignore it") != 3)
+                {
+                    Thread.Sleep(2000);
+                    TypeLine("...there is no answer.");
+                }
+            }
+            Thread.Sleep(2000);
+            Console.WriteLine();
+            Type("between the world, ".Magenta(), 30);
+            Thread.Sleep(200);
+            TypeLine("no flowers lie. ".Magenta(), 30);
+            Thread.Sleep(400);
+            TypeLine("now, the flower of pain blooms...".Red(), 30);
+            Thread.Sleep(500);
+            Type("and it shall soon turn into ", 30);
+            Thread.Sleep(1000);
+            TypeLine($"{name}.", 70);
+            Thread.Sleep(2000);
+            Console.WriteLine("true end: v̸̢̨̛̬̰̅̓̀̉̾̈́́͛̎͗ō̴̧̹̤̣̞̯̯̲̼̖̬̱̠͊̃̀̏̔͜͠i̷̧̢̨̞͇̠̭̰̹̩͇̝͈̰͙̎̾͋̈́͗̚͜͝ͅd̸͚̖̟̹͍̉̓̎͐͐̇͂̒̀̍̂̈̕̚͠͝b̵̤̒̊o̶̯̐̀͆̄͂r̵̙̩̦̻̪̰̝̤͈͗́͂͊̀͛͋̃̇̽͘͜n̷̢̢͔̙̹̺̬̈́̓̀́̂̓͊̑̅͐̄͋̉̌͑̚̕ę̷̤̰̈́̓̎̓͌̽̈͛̿͐");
             break;
         }
     }
