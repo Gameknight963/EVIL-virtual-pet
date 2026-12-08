@@ -1,5 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Diagnostics;
+﻿using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 string name = "<no name>";
 int reputation = 100;
@@ -459,13 +460,17 @@ for (int days = 6; days < 8; days++)
         }
         case 6:
         {
+            CancellationTokenSource cts = new();
+
             reputation -= 222525;
             TypeLine($"You're waking up and out of the corner of your eye you see {name}! ");
             Thread.Sleep(500);
-            Type($"But wait, where did {name} go? ");
-            Thread.Sleep(250);
-            TypeLine("It couldn't have just disappeared, could it?");
-            TypeLine("Perhaps you should check your reputation? It could explain this odd behavior...");
+            Type($"But wait, where did {name} go?");
+            Thread.Sleep(200);
+            TypeLine("...", 750);
+            TypeLine("It seems to have just disappeared? Perhaps you imagined it?");
+            Thread.Sleep(1000);
+            TypeLine("Perhaps you should check your reputation -- it could explain this odd behavior...");
             if (Decision("Yes, check it", "No") == 2)
             {
                 Console.WriteLine("Scaredy cat");
@@ -475,8 +480,10 @@ for (int days = 6; days < 8; days++)
             Type("Your reputation is: ");
             Thread.Sleep(1000);
             Console.WriteLine("feelingwatched".Red());
+            Thread.Sleep(5);
             Console.Write(Ansi.ClearPrevLine);
             Console.WriteLine($"Your reputation is: {reputation}");
+            Thread.Sleep(500);
             TypeLine($"{name} is probably angry that you abandoned it yesterday. You should hide...".Red());
             Thread.Sleep(250);
             int hide = Decision("Hide in closet", "Hide under table");
@@ -490,24 +497,69 @@ for (int days = 6; days < 8; days++)
             }
             TypeLine("You get in the closet.");
             Thread.Sleep(2000);
-            Type("It seems qui-");
+            Type("It seems qui- ");
+            _ = Task.Run(() => Console.Shake(250, 2, 2));
             Thread.Sleep(500);
             TypeLine("You think you hear something pacing around.");
-            Thread.Sleep(3000);
-            TypeLine("Come out?");
-            if (Decision("Yes", "No") == 1) goto comeOut;
 
             Thread.Sleep(500);
-            TypeLine("It sounds like something heavy is... moving?");
-            Thread.Sleep(4000);
+            Console.Shake(250, 2, 2);
+            Thread.Sleep(1000);
+            Console.Shake(250, 2, 2);
+            Thread.Sleep(500);
+
             TypeLine("Come out?");
             if (Decision("Yes", "No") == 1) goto comeOut;
 
+            _ = Task.Run(() => Console.Shake(250, 2, 2));
+            Thread.Sleep(500);
+            TypeLine("It sounds like something heavy is... moving?");
+
+            Console.Shake(250, 2, 2);
+            Thread.Sleep(750);
+            Console.Shake(250, 2, 2);
+            Thread.Sleep(2750);
+
+            TypeLine("Come out?");
+            if (Decision("Yes", "No") == 1) goto comeOut;
+
+            _ = Task.Run(() =>
+            {
+                for (int i = 0; i < 10; i++)
+                {
+                    Console.Shake(100, 2, 4);
+                    Thread.Sleep(150);
+                }
+            });
             Thread.Sleep(500);
             TypeLine("There's still some noises outside. Seems to be some sort of banging.");
             Thread.Sleep(4000);
             TypeLine("Come out?");
             if (Decision("Yes", "No") == 1) goto comeOut;
+
+            _ = Task.Run(() =>
+            {
+                while (!cts.Token.IsCancellationRequested)
+                {
+                    for (int i = 0; i < 10; i++)
+                    {
+                        Thread.Sleep(100);
+                        Console.Shake(100, 2, 4);
+                    }
+                    Thread.Sleep(4000);
+                }
+            }, cts.Token);
+
+            _ = Task.Run(() =>
+            {
+                while (!cts.Token.IsCancellationRequested)
+                {
+                    Console.Shake(250, 2, 2);
+                    Thread.Sleep(Random.Shared.Next(150, 2000));
+                    Console.Shake(250, 2, 2);
+                    Thread.Sleep(Random.Shared.Next(150, 2750));
+                }
+            }, cts.Token);
 
             Thread.Sleep(4000);
             TypeLine("Come out?");
@@ -525,8 +577,25 @@ for (int days = 6; days < 8; days++)
             Thread.Sleep(2000);
             Decision(Enumerable.Repeat("Never.", 10).ToArray());
 
+            Thread.Sleep(2000);
+            Console.WriteLine(Random.Shared.GetString(['0', ' '], 16).Red());
+            Decision(Enumerable.Repeat("You can't make me.".BrightRed().ToString(), 10).ToArray());
+
+            Thread.Sleep(2000);
+
+            Decision(Enumerable.Repeat("Y̸̯̽ò̸̞ủ̶͉ ̴̡̏c̵̩̋a̷̹͛n̶̥͝'̵̘̑t̴̮̚ ̸̲́ḿ̷̱a̴̱͆k̷̥̎e̶̦̎ ̷͓͛m̶̻̉e̸̺͝.̴̳̎".Red().ToString(), 10).ToArray());
+            for (int i = 0; i < 4000; i++)
+            {
+                Console.WriteLine(
+                    new string("Y̸̯̽ò̸̞ủ̶͉ ̴̡̏c̵̩̋a̷̹͛n̶̥͝'̵̘̑t̴̮̚ ̸̲́ḿ̷̱a̴̱͆k̷̥̎e̶̦̎ ̷͓͛m̶̻̉e̸̺͝.̴̳̎".Select(c =>
+                    Random.Shared.NextDouble() < (double)i / 3000 ? '0' : c).ToArray()).Red());
+            }
+            Console.WriteLine("End 2: v̸̢̨̛̬̰̅̓̀̉̾̈́́͛̎͗ō̴̧̹̤̣̞̯̯̲̼̖̬̱̠͊̃̀̏̔͜͠i̷̧̢̨̞͇̠̭̰̹̩͇̝͈̰͙̎̾͋̈́͗̚͜͝ͅd̸͚̖̟̹͍̉̓̎͐͐̇͂̒̀̍̂̈̕̚͠͝b̵̤̒̊o̶̯̐̀͆̄͂r̵̙̩̦̻̪̰̝̤͈͗́͂͊̀͛͋̃̇̽͘͜n̷̢̢͔̙̹̺̬̈́̓̀́̂̓͊̑̅͐̄͋̉̌͑̚̕ę̷̤̰̈́̓̎̓͌̽̈͛̿͐");
+            Environment.Exit(1);
 
         comeOut:
+            cts.Cancel();
+            cts.Dispose();
             break;
         }
     }
