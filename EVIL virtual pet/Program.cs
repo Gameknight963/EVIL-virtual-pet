@@ -1,4 +1,18 @@
 ﻿using System.Diagnostics;
+using System.Runtime.InteropServices;
+
+const int STD_OUTPUT_HANDLE = -11;
+const uint ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004;
+
+[DllImport("kernel32.dll", SetLastError = true)]
+static extern nint GetStdHandle(int nStdHandle);
+
+[DllImport("kernel32.dll", SetLastError = true)]
+static extern bool GetConsoleMode(nint hConsoleHandle, out uint lpMode);
+
+[DllImport("kernel32.dll", SetLastError = true)]
+static extern bool SetConsoleMode(nint hConsoleHandle, uint dwMode);
+
 
 string name = "<no name>";
 int reputation = 100;
@@ -80,6 +94,23 @@ static bool GaslightYesNoQuery(string query, bool forcedAnswerIsYes, bool type =
     string fakeInput = forcedAnswerIsYes ? "y" : "n";
     Console.WriteLine($"{Ansi.ClearPrevLine}{query}{fakeInput}");
     return forcedAnswerIsYes;
+}
+
+// ======================
+// main starts here
+// ======================
+
+// ansi virtual processing fix for windows
+if (OperatingSystem.IsWindows())
+{
+    IntPtr handle = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    if (GetConsoleMode(handle, out uint mode))
+    {
+        mode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+
+        SetConsoleMode(handle, mode);
+    }
 }
 
 if (args.Length > 0) throw new Exception("stop using arguments");
